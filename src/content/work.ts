@@ -128,3 +128,92 @@ export const artworks: Artwork[] = [
     url: 'https://elenalikoudisart.com/shop-art/p/n06o3ayvyyhp5vk9r7g9ylezsfx8nw',
   },
 ];
+
+/**
+ * Elena Likoudis's design practice. Facts are taken from her own site, elenalikoudisdesign.com
+ * (read November 28, 2026): roles, clients, and timelines as she states them there.
+ */
+export const elenaDesign = {
+  url: 'https://www.elenalikoudisdesign.com/',
+  workUrl: 'https://www.elenalikoudisdesign.com/#work',
+  title: 'Lead Product and Design Systems Designer',
+  /** Her own headline, quoted. */
+  line: 'I design products, and the systems that let them scale.',
+  range: 'E-commerce, product UX, navigation and information architecture, enterprise design systems, and visual design and illustration, for both business and consumer products.',
+};
+
+export interface CaseStudy {
+  slug: string;
+  name: string;
+  client: string;
+  role: string;
+  time?: string;
+  description: string;
+  image: string;
+  width: number;
+  height: number;
+  /** Photographs fill the frame; screens and drawings are shown whole. */
+  fit: 'cover' | 'contain';
+}
+
+export const elenaCases: CaseStudy[] = [
+  {
+    slug: 'freedom-reins',
+    name: 'Freedom Reins',
+    client: 'A nonprofit horse camp',
+    role: 'Creative direction, illustration, brand identity, website and print design',
+    time: '4 months',
+    description: 'Illustrations for a book on healing through horses, with the brand identity, website, and printed materials to go with it.',
+    image: '/work/elena/freedom-reins.webp',
+    width: 1000,
+    height: 741,
+    fit: 'cover',
+  },
+  {
+    slug: 'illustration-system',
+    name: 'An illustration system',
+    client: 'Thermo Fisher Scientific',
+    role: 'Lead UX and design systems designer',
+    description: 'It began as the redesign of one help page and became the illustration standard across FisherSci.com, ThermoFisher.com, and other applications.',
+    image: '/work/elena/illustration-system.webp',
+    width: 1498,
+    height: 866,
+    fit: 'contain',
+  },
+  {
+    slug: 'header-footer',
+    name: 'A new header and footer',
+    client: 'FisherSci.com',
+    role: 'Lead UX designer',
+    time: '6 months',
+    description: 'Navigation rebuilt around search, with a responsive footer. Visits with a click in the header rose from 38.9% to 47.6%.',
+    image: '/work/elena/header-footer.webp',
+    width: 1684,
+    height: 1076,
+    fit: 'contain',
+  },
+  {
+    slug: 'search-vision',
+    name: 'Search and category browsing',
+    client: 'FisherSci.com',
+    role: 'Product design lead',
+    time: 'About 2 months',
+    description: 'A picture of where search results and category browsing should go next, from desktop to mobile.',
+    image: '/work/elena/search-vision.webp',
+    width: 1425,
+    height: 1010,
+    fit: 'contain',
+  },
+  {
+    slug: 'data-visualization',
+    name: 'A data visualization standard',
+    client: 'Thermo Fisher Scientific',
+    role: 'Komodo design system lead',
+    time: 'About 6 months',
+    description: 'One accessible standard for charts across the company\u2019s brands and applications, with color scales, chart guidance, and documentation.',
+    image: '/work/elena/data-visualization.webp',
+    width: 2000,
+    height: 1528,
+    fit: 'contain',
+  },
+];

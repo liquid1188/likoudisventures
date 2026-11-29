@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Division } from '@/content/divisions';
-import { projects } from '@/content/work';
+import { projects, elenaDesign, elenaCases } from '@/content/work';
 import { listings } from '@/content/listings';
 import { PageHero, SectionHeading } from '@/components/sections/PageHero';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -13,7 +13,8 @@ const services = [
   },
   {
     name: 'UX & Product Design',
-    text: "Research, interface design, prototyping, and the organization of digital products. Elena's independent design practice provides specialist experience in this area.",
+    text: "Product UX, e-commerce, navigation and information architecture, design systems, and data visualization. Elena's independent design practice provides this work.",
+    link: { href: '#elena', label: "See Elena's design work" },
   },
   {
     name: 'Writing & Content',
@@ -128,20 +129,44 @@ export function StudioLayout({ division }: { division: Division }) {
         </div>
       </section>
 
-      <section className="ground-navy section">
-        <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-display-lg text-bone leading-tight mb-6">Design by Elena Likoudis</h2>
-            <p className="font-sans text-[17px] lg:text-lg text-bone/85 leading-relaxed">
-              Elena works in user-experience and product design, including interface research, prototyping, and design systems. Her independent practice handles projects requiring more extensive digital-product work.
-            </p>
-            <a href="https://www.elenalikoudisdesign.com/" target="_blank" rel="noopener noreferrer" className="btn-olive-on-dark mt-8">Explore Elena&rsquo;s Design Work</a>
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <div className="media-frame aspect-[4/5] max-w-xs">
-              <Image src="/elena-likoudis.webp" alt="Portrait of Elena Likoudis" fill sizes="320px" className="object-cover" style={{ objectPosition: '50% 30%' }} />
+      <section id="elena" className="ground-navy section scroll-mt-20">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-display-lg text-bone leading-tight">Design by Elena Likoudis</h2>
+              <p className="font-serif italic text-[22px] lg:text-[24px] text-olive-glow mt-3">{elenaDesign.title}</p>
+              <blockquote className="font-display text-[28px] lg:text-[34px] leading-[1.15] text-bone mt-7 max-w-[20ch]">&ldquo;{elenaDesign.line}&rdquo;</blockquote>
+              <p className="font-sans text-[17px] lg:text-lg text-bone/85 leading-relaxed mt-6 max-w-[56ch]">
+                Elena runs her own design practice. Her range: {elenaDesign.range.charAt(0).toLowerCase() + elenaDesign.range.slice(1)} She also paints and illustrates, and that work is shown at the Easel.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8">
+                <a href={elenaDesign.workUrl} target="_blank" rel="noopener noreferrer" className="btn-olive-on-dark">Read Elena&rsquo;s Case Studies</a>
+                <Link href="/divisions/the-easel" className="text-link-light">Her paintings at the Easel</Link>
+              </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <div className="media-frame aspect-[4/5] max-w-xs">
+                <Image src="/elena-likoudis.webp" alt="Portrait of Elena Likoudis" fill sizes="320px" className="object-cover" style={{ objectPosition: '50% 30%' }} />
+              </div>
             </div>
           </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-7 gap-y-12 mt-14 lg:mt-20">
+            {elenaCases.map((c, i) => (
+              <li key={c.slug} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+                <ScrollReveal delay={(i % 3) * 60}>
+                  <a href={elenaDesign.workUrl} target="_blank" rel="noopener noreferrer" className="group block">
+                    <div className="media-frame aspect-[3/2] bg-white">
+                      <Image src={c.image} alt={`${c.name}, ${c.client}`} fill sizes={i < 2 ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'} className={c.fit === 'cover' ? 'object-cover' : 'object-contain'} />
+                    </div>
+                    <p className="font-sans text-[14px] text-olive-glow mt-4">{c.client}</p>
+                    <h3 className="font-display text-[22px] leading-snug text-bone mt-1 group-hover:text-olive-glow transition-colors">{c.name}</h3>
+                    <p className="font-sans text-[15px] text-bone/80 mt-2 leading-relaxed">{c.description}</p>
+                    <p className="font-sans text-[14px] text-bone/60 mt-2 leading-relaxed">{c.role}{c.time ? `. ${c.time}.` : '.'}</p>
+                  </a>
+                </ScrollReveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
