@@ -33,12 +33,12 @@ export function TableLayout({ division }: { division: Division }) {
               <p>The Table is our attempt to explore what might be possible between those two places, beginning with a small and carefully selected range.</p>
             </div>
           </div>
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4 text-navy/80">
-            <figure className="bg-cream p-5">
+          <div className="lg:col-span-6 space-y-5 text-navy">
+            <figure className="bg-cream p-4 sm:p-6">
               <IonianMap />
               <figcaption className="font-sans text-[13px] text-navy/60 mt-2 text-center">The Ionian Islands</figcaption>
             </figure>
-            <figure className="bg-cream p-5">
+            <figure className="bg-cream p-4 sm:p-6">
               <FingerLakesSketch />
               <figcaption className="font-sans text-[13px] text-navy/60 mt-2 text-center">The Finger Lakes</figcaption>
             </figure>

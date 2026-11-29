@@ -54,7 +54,7 @@ export function IthacaLayout({ division }: { division: Division }) {
             {listings.map((l, i) => (
               <ScrollReveal key={l.id} delay={(i % 3) * 60}>
                 <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col h-full bg-white/50 border border-navy/10 hover:border-olive-deep transition-colors">
-                  <div className="media-frame aspect-[4/3]">
+                  <div className="media-frame aspect-[3/2]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={l.image} alt={l.imageAlt} loading="lazy" className="w-full h-full object-cover" />
                   </div>
@@ -133,7 +133,7 @@ export function IthacaLayout({ division }: { division: Division }) {
               Ithaca House takes its name from two places. One is Ithaka, the Greek island beside our ancestral Kefalonia. The other is Ithaca, New York, close to the Finger Lakes communities where we grew up.
             </p>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8 text-navy/80">
+          <div className="lg:col-span-5 lg:col-start-8 text-navy">
             <IonianMap />
           </div>
         </div>

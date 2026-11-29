@@ -23,11 +23,13 @@ interface PageHeroProps {
  */
 export function PageHero({ kicker, greek, title, children, actions, status, image, art }: PageHeroProps) {
   const hasMedia = !!(image || art);
+  /* A photograph or screenshot is shown at its own proportions, never cut to fit a fixed frame. */
+  const landscape = !!image && image.width > image.height;
   return (
     <section className="ground-navy pt-28 lg:pt-36 pb-14 lg:pb-20 overflow-hidden">
       <div className="container-editorial">
         <div className={clsx('grid gap-10 lg:gap-14 items-center', hasMedia ? 'lg:grid-cols-12' : '')}>
-          <div className={clsx(hasMedia ? 'lg:col-span-7' : 'max-w-3xl')}>
+          <div className={clsx(hasMedia ? (landscape ? 'lg:col-span-6' : 'lg:col-span-7') : 'max-w-3xl')}>
             {(kicker || greek) && (
               <p className="flex flex-wrap items-baseline gap-x-3 mb-5">
                 {kicker && <span className="kicker text-olive-glow">{kicker}</span>}
@@ -40,8 +42,8 @@ export function PageHero({ kicker, greek, title, children, actions, status, imag
             {actions && <div className="flex flex-col sm:flex-row gap-3 mt-8">{actions}</div>}
           </div>
           {image && (
-            <div className="lg:col-span-5">
-              <div className="media-frame aspect-[4/5]">
+            <div className={landscape ? 'lg:col-span-6' : 'lg:col-span-5'}>
+              <div className="media-frame" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
                 <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority className="w-full h-full object-cover" style={{ objectPosition: image.position ?? 'center' }} sizes="(min-width: 1024px) 40vw, 100vw" />
               </div>
             </div>

@@ -1,52 +1,76 @@
 import { clsx } from 'clsx';
 
-interface IonianMapProps {
-  className?: string;
-}
-
 /**
- * Line drawing of Kefalonia and Ithaka in the Ionian Sea. Stylized, not
- * geographically exact: Kefalonia large to the west, Ithaka smaller beside it.
+ * A chart of Kefalonia and Ithaka in the manner of an engraved sea chart: the coast from Natural Earth survey data,
+ * water lining off the shore, hachures for the high ground, a compass and a scale. Drawn in the current text colour.
+ * Set --map-sea on a parent to the colour of the surface it sits on (it defaults to the cream used on the site).
  */
-export function IonianMap({ className }: IonianMapProps) {
+const COAST = 'M424.9 542.4C421.4 542.1 416.9 541.2 412.9 538.8C409 536.5 406.5 533.8 401 528.2C395.6 522.5 387.6 511.2 380.2 505C372.7 498.8 365.3 494.6 356.3 490.8C347.4 486.9 336.5 482.5 326.6 481.9C316.6 481.3 303.7 481.9 296.8 487.2C289.8 492.5 289.3 511.5 284.9 513.9C280.4 516.3 277.4 505 270 501.5C262.5 497.9 247.1 496.7 240.2 492.5C233.2 488.4 230.8 480.7 228.3 476.5C225.8 472.4 226.3 472.4 225.3 467.6C224.3 462.9 222.8 452.5 222.3 448C221.8 443.6 224.8 446.3 222.3 440.9C219.8 435.6 210.4 421.9 207.4 416C204.4 410.1 203 406.5 204.4 405.3C205.9 404.1 212.4 406.2 216.4 408.9C220.3 411.5 224.3 418.4 228.3 421.3C232.2 424.3 238.2 427 240.2 426.7C242.2 426.4 242.7 422.8 240.2 419.6C237.7 416.3 229.3 411.8 225.3 407.1C221.3 402.4 221.3 403.5 216.4 391.1C211.4 378.6 200.5 344.5 195.5 332.3C190.5 320.2 189.5 321.1 186.6 318.1C183.6 315.1 180.1 312.2 177.6 314.5C175.2 316.9 172.7 326.4 171.7 332.3C170.7 338.3 170.7 341.5 171.7 350.1C172.7 358.7 176.6 374.8 177.6 384C178.6 393.2 179.1 398.8 177.6 405.3C176.1 411.8 171.7 418.7 168.7 423.1C165.7 427.6 163.2 429.6 159.8 432C156.3 434.4 151.8 434.7 147.8 437.4C143.9 440 138.4 446.3 135.9 448C133.5 449.8 134.4 451 133 448C131.5 445.1 132 435.6 127 430.2C122 424.9 108.1 421.3 103.2 416C98.2 410.7 97.7 402.6 97.2 398.2C96.7 393.7 98.7 392.6 100.2 389.3C101.7 386 104.2 382.2 106.1 378.6C108.1 375.1 111.1 371.2 112.1 367.9C113.1 364.7 112.6 362 112.1 359C111.6 356.1 109.6 353.1 109.1 350.1C108.6 347.2 108.1 343.6 109.1 341.2C110.1 338.9 113.1 337.4 115.1 335.9C117.1 334.4 118.6 335 121 332.3C123.5 329.7 126.5 326.7 130 319.9C133.5 313 138.9 301.8 141.9 291.4C144.9 281 146.9 268.5 147.8 257.6C148.8 246.6 146.9 228.5 147.8 225.5C148.8 222.5 152.8 236.2 153.8 239.8C154.8 243.3 152.8 245.7 153.8 246.9C154.8 248.1 156.8 250.4 159.8 246.9C162.7 243.3 168.7 227.9 171.7 225.5C174.7 223.1 175.6 228.2 177.6 232.6C179.6 237.1 181.1 246.3 183.6 252.2C186.1 258.2 189.5 267.1 192.5 268.2C195.5 269.4 199.5 259.9 201.5 259.3C203.4 258.7 203.4 261.7 204.4 264.7C205.4 267.6 205.9 274.2 207.4 277.1C208.9 280.1 210.9 282.2 213.4 282.5C215.9 282.8 218.3 282.2 222.3 278.9C226.3 275.7 231.7 267.4 237.2 262.9C242.7 258.4 250.6 257 255.1 252.2C259.5 247.5 262.5 240.6 264 234.4C265.5 228.2 265.5 221.4 264 214.8C262.5 208.3 253.6 197.3 255.1 195.3C256.6 193.2 271.5 207.1 272.9 202.4C274.4 197.6 266 173.9 264 166.8C262 159.6 261 163.2 261 159.6C261 156.1 263 149.6 264 145.4C265 141.3 266.5 138.3 267 134.7C267.5 131.2 268 127.3 267 124C266 120.8 262 117.5 261 115.1C260 112.8 256.1 110.7 261 109.8C266 108.9 278.4 88.4 290.8 109.8C303.2 131.2 328.1 215.1 335.5 238C342.9 260.8 335.5 242.7 335.5 246.9C335.5 251 336.5 258.7 335.5 262.9C334.5 267.1 331.5 269.1 329.5 271.8C327.6 274.5 326.6 276 323.6 278.9C320.6 281.9 312.2 286.3 311.7 289.6C311.2 292.9 316.1 290.8 320.6 298.5C325.1 306.2 333.5 328.8 338.5 335.9C343.4 343 346.9 341.8 350.4 341.2C353.9 340.6 355.9 336.2 359.3 332.3C362.8 328.5 367.8 321.6 371.2 318.1C374.7 314.5 378.7 311.6 380.2 311C381.7 310.4 380.7 312.7 380.2 314.5C379.7 316.3 378.2 319.6 377.2 321.6C376.2 323.7 371.7 325.8 374.2 327C376.7 328.2 388.6 326.4 392.1 328.8C395.6 331.1 394.1 336.8 395.1 341.2C396.1 345.7 396.6 350.7 398 355.5C399.5 360.2 397.1 362 404 369.7C411 377.4 432.3 392 439.7 401.8C447.2 411.5 442.2 417.2 448.7 428.5C455.1 439.7 472.5 459.6 478.5 469.4C484.4 479.2 483.4 481.6 484.4 487.2C485.4 492.8 484.4 497.6 484.4 503.2C484.4 508.9 485.9 515.1 484.4 521C482.9 527 478 535.6 475.5 538.8C473 542.1 474 541.2 469.5 540.6C465.1 540 453.2 536.2 448.7 535.3C444.2 534.4 445.2 534.4 442.7 535.3C440.2 536.2 436.8 539.4 433.8 540.6C430.8 541.8 428.3 542.7 424.9 542.4ZM410 195.3C410.5 194.7 415.9 197.3 418.9 198.8C421.9 200.3 423.9 201.2 427.8 204.2C431.8 207.1 440.7 214.5 442.7 216.6C444.7 218.7 442.2 216.6 439.7 216.6C437.3 216.6 428.8 211.9 427.8 216.6C426.8 221.4 432.3 238.6 433.8 245.1C435.3 251.6 434.3 253.4 436.8 255.8C439.3 258.2 446.7 257.3 448.7 259.3C450.7 261.4 452.7 266.2 448.7 268.2C444.7 270.3 430.8 270.6 424.9 271.8C418.9 273 416.9 275.1 412.9 275.4C409 275.7 405.5 277.1 401 273.6C396.6 270 387.6 258.4 386.1 254C384.6 249.5 393.1 250.4 392.1 246.9C391.1 243.3 384.1 237.7 380.2 232.6C376.2 227.6 372.7 225.2 368.3 216.6C363.8 208 356.3 188.4 353.4 181C350.4 173.6 350.9 177.4 350.4 172.1C349.9 166.8 350.9 154.6 350.4 149C349.9 143.3 348.9 141.3 347.4 138.3C345.9 135.3 343.9 133.2 341.5 131.2C339 129.1 335 128.2 332.5 125.8C330 123.4 327.1 121.1 326.6 116.9C326.1 112.8 326.6 102.1 329.5 100.9C332.5 99.7 341 109.2 344.4 109.8C347.9 110.4 347.9 109.5 350.4 104.5C352.9 99.4 355.4 82.8 359.3 79.5C363.3 76.3 371.7 81.9 374.2 84.9C376.7 87.8 374.7 92.9 374.2 97.3C373.7 101.8 372.7 107.4 371.2 111.6C369.8 115.7 364.3 120.5 365.3 122.3C366.3 124 373.7 121.7 377.2 122.3C380.7 122.9 383.2 124.3 386.1 125.8C389.1 127.3 392.1 129.1 395.1 131.2C398 133.2 403.5 133.5 404 138.3C404.5 143 400 153.1 398 159.6C396.1 166.2 396.1 168.8 392.1 177.4C388.1 186.1 375.7 205 374.2 211.3C372.7 217.5 380.7 213.9 383.2 214.8C385.6 215.7 386.1 216 389.1 216.6C392.1 217.2 397.6 218.4 401 218.4C404.5 218.4 408.5 217.8 410 216.6C411.5 215.4 411.9 213.6 410 211.3C408 208.9 397.1 203.9 398 202.4C399 200.9 413.9 203.6 415.9 202.4C417.9 201.2 409.5 195.8 410 195.3ZM600.6 -78.9C604.6 -78.9 602.6 -77.7 603.6 -75.3C604.6 -73 607.5 -68.5 606.5 -64.7C605.6 -60.8 601.1 -55.5 597.6 -52.2C594.1 -48.9 589.7 -47.5 585.7 -45.1C581.7 -42.7 576.8 -39.7 573.8 -38C570.8 -36.2 570.3 -35.6 567.8 -34.4C565.3 -33.2 561.9 -33.2 558.9 -30.8C555.9 -28.5 552.4 -24 550 -20.2C547.5 -16.3 546 -10.1 544 -7.7C542 -5.3 539.5 -4.4 538 -5.9C536.6 -7.4 535.1 -13 535.1 -16.6C535.1 -20.2 535.1 -21 538 -27.3C541 -33.5 548.5 -47.2 552.9 -54C557.4 -60.8 560.4 -64.7 564.8 -68.2C569.3 -71.8 573.8 -73.6 579.7 -75.3C585.7 -77.1 596.6 -78.9 600.6 -78.9ZM594.6 -29.1C592.6 -24.9 580.7 -9.8 576.8 -2.4C572.8 5.1 572.3 10.1 570.8 15.4C569.3 20.8 570.3 27.3 567.8 29.7C565.3 32.1 557.9 30.9 555.9 29.7C553.9 28.5 550.5 32.1 555.9 22.6C561.4 13.1 582.2 -18.7 588.7 -27.3C595.1 -35.9 596.6 -33.2 594.6 -29.1ZM302.7 -43.3L293.8 -32.6L284.9 -16.6L272.9 8.3L267 8.3L267 -18.4L281.9 -119.8L296.8 -155.5L302.7 -176.8L314.6 -216L323.6 -219.5L329.5 -230.2L341.5 -251.6L350.4 -264L365.3 -278.3L386.1 -287.2L386.1 -283.6L389.1 -278.3L398 -272.9L410 -258.7L415.9 -242.7L415.9 -228.4L421.9 -216L415.9 -203.5L415.9 -192.8L418.9 -183.9L421.9 -176.8L421.9 -167.9L418.9 -162.6L415.9 -155.5L398 -127L395.1 -118.1L395.1 -110.9L401 -109.2L404 -116.3L410 -128.7L415.9 -137.7L415.9 -121.6L412.9 -64.7L410 -52.2L404 -50.4L398 -64.7L392.1 -64.7L395.1 -59.3L398 -43.3L395.1 -45.1L386.1 -50.4L386.1 -41.5L383.2 -38L383.2 -34.4L380.2 -29.1L368.3 -36.2L353.4 -32.6L347.4 -23.7L353.4 -13L353.4 -7.7L344.4 -7.7L338.5 -11.3L338.5 -18.4L341.5 -29.1L323.6 -30.8L314.6 -52.2L302.7 -43.3ZM478.5 -93.1L484.4 -93.1L484.4 -89.6L481.4 -84.2L475.5 -77.1L469.5 -71.8L448.7 -64.7L445.7 -52.2L457.6 -43.3L463.6 -36.2L466.6 -34.4L472.5 -29.1L478.5 -18.4L469.5 -23.7L439.7 -52.2L427.8 -78.9L433.8 -91.4L448.7 -93.1L466.6 -103.8L469.5 -98.5L472.5 -96.7L478.5 -98.5L478.5 -96.7L478.5 -93.1Z';
+const RELIEF = 'M328.5 412.6l4 -2.8M324.7 414.7l-5 4M331 415.4l5.2 -4.5M327.1 418.9l-5.6 4.1M334.1 421l4.2 -3.2M331.1 424l-5 4.2M337.6 424.9l5.1 -4M334.2 428.3l-6 5M341.1 428.3l5.2 -4.3M337.3 431.7l-8 6.2M343.8 432.4l6.1 -5.3M340.6 435l-6.8 4.9M348.2 438.3l9 -6.6M344.9 440.4l-7.5 6.2M351.4 440.7l7.4 -8.6M348.8 444l-5.3 6.4M355.7 444.9l4.9 -5.2M352.7 447.7l-8.2 9.9M358.5 447.3l7.3 -8.9M356.5 451.1l-7.5 9M363.6 451.5l8.9 -9.9M360.4 453.7l-7.2 8.4M366.5 454.4l5.1 -6.2M364.6 457.7l-8.4 10.1M370.5 456.7l6.3 -8M367.6 461l-8 9.2M375.7 462l10.2 -9.2M372 464.7l-10.3 9.8M379.3 465.7l8.9 -8.3M376 468.8l-6.9 6.5M383.5 469.9l8 -7.4M380.4 472.9l-6.4 6.2M387.4 474.1l9 -8.4M384.7 477.2l-5.4 5.4M390.9 478.8l6.3 -5.9M388 481.4l-8.5 8M395.9 483l8.5 -7.5M392.1 486.4l-6.3 6.3M398.9 486.8l6.7 -8.4M395.8 489l-6.6 8.4M402.6 489l4.2 -5M399.5 491.9l-5.7 7.5M404.9 491.7l3.8 -5M403.1 495.2l-4.8 6.8M408.5 493.1l5.4 -7.3M406.2 497.7l-4.2 5.9M411.4 495.5l3.6 -5.3M408.2 499.8l-3.8 4.4M415.6 499.3l3.7 -4.4M411.7 502l-4.7 5.7M417.1 501.4l0 -3.6M417.4 505.3l0.1 4.6M303.4 227.7l3.1 -1.3M299.9 230.1l-3.5 1.4M305.1 235.1l3.2 -1.1M302 236.8l-3.6 1.4M308 241.7l4.1 -1.4M303.9 242.7l-4.1 1.2M309.8 248l4 -1.6M305.2 249.1l-4.5 1.1M312.6 254.6l5.1 -1.9M308.3 256.3l-5.2 1.6M314.7 262.1l6.1 -2M310.5 263.7l-6.6 2.4M316.3 267.7l7.1 -3M312.8 269.5l-5.2 2M318.8 273.6l7 -2.8M315.3 275.2l-6.7 2.6M321.6 280.1l6.9 -2.5M317 281.7l-7.1 3M323.4 285.9l5.4 -1.9M319.2 286.9l-5.1 2M325.1 290.3l3.4 -1.7M322.5 293.1l-2.7 1.4M326 295l0 -2.3M326 299.9l0 2.6M360.7 128.3l2.2 -0.7M357.8 130.2l-2.5 1.1M362.9 134.2l4.1 -1M358.6 134l-3.9 0.9M364.4 138l5.8 -2.1M360.6 139.2l-5.1 1.3M366 143.8l3.4 -1.2M362 145.8l-5.3 1.8M367.7 148.9l2.9 -1.1M364.1 150.4l-3.9 1.2M366.7 153l-0.3 -2M366.8 156.9l-0.2 1.8M398.2 243.9l1.8 -1.2M395 246l-1.9 1.6M401.4 247.2l2.6 -1.5M398.1 249.6l-3.7 3.3M403 249.2l4.1 -3.5M399.5 252.7l-3.3 2.7M405.7 252.2l2.9 -2.5M401.8 255.2l-4.3 3.1M408.8 256.1l2.7 -1.9M404.7 259.9l-3.6 3.3M408.4 257.9l-0.1 -2.4M408 262.9l-0.3 2.2';
+const TICKS = 'M34 503.2h7M566 503.2h-7M34 397.7h7M566 397.7h-7M34 292.3h7M566 292.3h-7M34 186.9h7M566 186.9h-7M34 81.4h7M566 81.4h-7M65.4 34v7M65.4 587.5v-7M148.2 34v7M148.2 587.5v-7M230.9 34v7M230.9 587.5v-7M313.7 34v7M313.7 587.5v-7M396.4 34v7M396.4 587.5v-7M479.1 34v7M479.1 587.5v-7M561.9 34v7M561.9 587.5v-7';
+
+export function IonianMap({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="40 40 320 220"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={clsx('w-full h-auto', className)}
-      role="img"
-      aria-label="Map of Kefalonia and Ithaka in the Ionian Sea"
-    >
-      <g transform="translate(70, 72)" stroke="currentColor" strokeWidth="0.8" opacity="0.45">
-        <circle cx="0" cy="0" r="12" fill="none" />
-        <path d="M 0 -12 L 1.5 0 L 0 12 L -1.5 0 Z" fill="currentColor" opacity="0.6" />
-        <text x="0" y="-16" textAnchor="middle" fontSize="8" fill="currentColor" stroke="none" fontFamily="var(--font-inter), sans-serif">N</text>
+    <svg viewBox="-16 14 596 599.5" fill="none" xmlns="http://www.w3.org/2000/svg" className={clsx('w-full h-auto', className)} role="img" aria-label="Chart of Kefalonia and Ithaka in the Ionian Sea, with Argostoli, Lixouri, Sami, Fiskardo, Poros, Skala, Vathy and Stavros marked">
+      <defs><clipPath id="ion-frame"><rect x="34" y="34" width="532" height="553.5" /></clipPath></defs>
+      <g clipPath="url(#ion-frame)" strokeLinejoin="round" strokeLinecap="round">
+        <rect x="34" y="34" width="532" height="553.5" fill="var(--map-sea, #F2EAD6)" />
+      <path d={COAST} stroke="currentColor" strokeOpacity="0.13" strokeWidth="35.9" />
+      <path d={COAST} stroke="var(--map-sea, #F2EAD6)" strokeWidth="34.1" />
+      <path d={COAST} stroke="currentColor" strokeOpacity="0.20" strokeWidth="28.9" />
+      <path d={COAST} stroke="var(--map-sea, #F2EAD6)" strokeWidth="27.1" />
+      <path d={COAST} stroke="currentColor" strokeOpacity="0.28" strokeWidth="21.9" />
+      <path d={COAST} stroke="var(--map-sea, #F2EAD6)" strokeWidth="20.1" />
+      <path d={COAST} stroke="currentColor" strokeOpacity="0.35" strokeWidth="14.9" />
+      <path d={COAST} stroke="var(--map-sea, #F2EAD6)" strokeWidth="13.1" />
+      <path d={COAST} stroke="currentColor" strokeOpacity="0.42" strokeWidth="7.9" />
+      <path d={COAST} stroke="var(--map-sea, #F2EAD6)" strokeWidth="6.1" />
+        <path d={COAST} fill="var(--map-sea, #F2EAD6)" />
+        <path d={COAST} fill="currentColor" fillOpacity="0.07" stroke="currentColor" strokeWidth="1.5" />
+        <path d={RELIEF} stroke="currentColor" strokeWidth="0.75" strokeOpacity="0.62" />
       </g>
-
-      <path
-        d="M 110 60 Q 140 50, 175 65 Q 195 75, 200 110 Q 205 140, 195 175 Q 180 215, 145 230 Q 115 240, 90 220 Q 70 195, 75 160 Q 80 125, 95 95 Q 100 75, 110 60 Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        fill="currentColor"
-        fillOpacity="0.07"
-      />
-      <path
-        d="M 240 100 Q 250 95, 258 110 Q 263 135, 255 165 Q 250 185, 258 200 Q 265 215, 258 230 Q 250 240, 240 230 Q 232 215, 235 195 Q 238 175, 232 155 Q 228 130, 235 110 Q 238 100, 240 100 Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        fill="currentColor"
-        fillOpacity="0.07"
-      />
-
-      <text x="140" y="148" textAnchor="middle" fontFamily="var(--font-cormorant), serif" fontSize="17" fontStyle="italic" fill="currentColor">Κεφαλονιά</text>
-      <text x="140" y="166" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="11" fill="currentColor">Kefalonia</text>
-
-      <text x="288" y="160" textAnchor="start" fontFamily="var(--font-cormorant), serif" fontSize="15" fontStyle="italic" fill="currentColor">Ἰθάκη</text>
-      <text x="288" y="176" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11" fill="currentColor">Ithaka</text>
-      <line x1="262" y1="165" x2="283" y2="165" stroke="currentColor" strokeWidth="0.6" opacity="0.5" />
-
-      <text x="320" y="88" textAnchor="middle" fontFamily="var(--font-cormorant), serif" fontSize="13" fontStyle="italic" fill="currentColor" opacity="0.6">Ionian Sea</text>
+      <g fill="currentColor" stroke="none">
+        <text x="276.4" y="368.2" textAnchor="middle" fontFamily="var(--font-fraunces), Georgia, serif" fontSize="19" letterSpacing="5">KEFALONIA</text>
+        <text x="276.4" y="385.2" textAnchor="middle" fontFamily="var(--font-cormorant), Georgia, serif" fontSize="15" fontStyle="italic" opacity="0.8" lang="el">Κεφαλονιά</text>
+        <text x="479.1" y="165.8" fontFamily="var(--font-fraunces), Georgia, serif" fontSize="15" letterSpacing="4">ITHAKA</text>
+        <text x="479.1" y="180.8" fontFamily="var(--font-cormorant), Georgia, serif" fontSize="14" fontStyle="italic" opacity="0.8" lang="el">Ἰθάκη</text>
+        <text x="115.1" y="107.8" fontFamily="var(--font-cormorant), Georgia, serif" fontSize="21" fontStyle="italic" letterSpacing="3" opacity="0.7">Ionian Sea</text>
+        <text x="373.2" y="476.6" fontFamily="var(--font-cormorant), Georgia, serif" fontSize="12.5" fontStyle="italic" paintOrder="stroke" stroke="#E6DFCB" strokeWidth="3" strokeLinejoin="round">Mt Ainos</text>
+        <circle cx="221.8" cy="423" r="2.6" /><circle cx="221.8" cy="423" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="230.8" y="427" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Argostoli</text>
+        <circle cx="178.8" cy="396.7" r="2.6" /><circle cx="178.8" cy="396.7" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="169.8" y="400.7" textAnchor="end" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Lixouri</text>
+        <circle cx="352.5" cy="342.9" r="2.6" /><circle cx="352.5" cy="342.9" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="343.5" y="346.9" textAnchor="end" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Sami</text>
+        <circle cx="294.6" cy="124.7" r="2.6" /><circle cx="294.6" cy="124.7" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="285.6" y="128.7" textAnchor="end" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Fiskardo</text>
+        <circle cx="460.9" cy="451.5" r="2.6" /><circle cx="460.9" cy="451.5" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="469.9" y="455.5" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Poros</text>
+        <circle cx="479.1" cy="530.6" r="2.6" /><circle cx="479.1" cy="530.6" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="488.1" y="534.6" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Skala</text>
+        <circle cx="411.3" cy="223.8" r="2.6" /><circle cx="411.3" cy="223.8" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="420.3" y="227.8" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Vathy</text>
+        <circle cx="353.4" cy="135.2" r="2.6" /><circle cx="353.4" cy="135.2" r="5" fill="none" stroke="currentColor" strokeWidth="0.7" /><text x="362.4" y="139.2" textAnchor="start" fontFamily="var(--font-inter), sans-serif" fontSize="11.5" paintOrder="stroke" stroke="var(--map-sea, #F2EAD6)" strokeWidth="3" strokeLinejoin="round">Stavros</text>
+      </g>
+      {/* compass */}
+      <g stroke="currentColor" strokeWidth="0.8">
+        <circle cx="96" cy="517.4954367622398" r="30" strokeOpacity="0.55" /><circle cx="96" cy="517.4954367622398" r="33.5" strokeOpacity="0.3" />
+        <path d="M110.8 502.6L99 520.5L96 517.5ZM110.8 532.3L93 520.5L96 517.5ZM81.2 532.3L93 514.5L96 517.5ZM81.2 502.6L99 514.5L96 517.5Z" fill="var(--map-sea, #F2EAD6)" strokeOpacity="0.7" /><path d="M110.8 502.6L93 514.5L96 517.5ZM110.8 532.3L99 514.5L96 517.5ZM81.2 532.3L99 520.5L96 517.5ZM81.2 502.6L93 520.5L96 517.5Z" fill="currentColor" fillOpacity="0.45" stroke="none" />
+        <path d="M96 477.5L102 517.5L96 517.5ZM136 517.5L96 523.5L96 517.5ZM96 557.5L90 517.5L96 517.5ZM56 517.5L96 511.5L96 517.5Z" fill="var(--map-sea, #F2EAD6)" /><path d="M96 477.5L90 517.5L96 517.5ZM136 517.5L96 511.5L96 517.5ZM96 557.5L102 517.5L96 517.5ZM56 517.5L96 523.5L96 517.5Z" fill="currentColor" stroke="none" />
+        <text x="96" y="472.4954367622398" textAnchor="middle" fontFamily="var(--font-fraunces), Georgia, serif" fontSize="13" fill="currentColor" stroke="none">N</text>
+      </g>
+      {/* scale */}
+      <g stroke="currentColor" strokeWidth="1" fill="currentColor">
+        <rect x="445.2" y="561.5" width="94.8" height="5" fill="var(--map-sea, #F2EAD6)" /><rect x="445.2" y="561.5" width="47.4" height="5" />
+        <g stroke="none" fontFamily="var(--font-inter), sans-serif" fontSize="10.5" textAnchor="middle"><text x="445.2" y="556.5">0</text><text x="492.6" y="556.5">5</text><text x="540" y="556.5">10 km</text></g>
+      </g>
+      {/* neat line with minutes of latitude and longitude ticked off */}
+      <rect x="34" y="34" width="532" height="553.5" stroke="currentColor" strokeWidth="1" />
+      <rect x="28" y="28" width="544" height="565.5" stroke="currentColor" strokeWidth="2.2" />
+      <path d={TICKS} stroke="currentColor" strokeWidth="1" />
+      <g fill="currentColor" fontFamily="var(--font-inter), sans-serif" fontSize="9.5" opacity="0.75">
+        <text x="24" y="506.2" textAnchor="end">38°06′</text>
+        <text x="24" y="400.7" textAnchor="end">38°12′</text>
+        <text x="24" y="295.3" textAnchor="end">38°18′</text>
+        <text x="24" y="189.9" textAnchor="end">38°24′</text>
+        <text x="24" y="84.4" textAnchor="end">38°30′</text>
+        <text x="148.2" y="606.5" textAnchor="middle">20°24′ E</text>
+        <text x="313.7" y="606.5" textAnchor="middle">20°36′ E</text>
+        <text x="479.1" y="606.5" textAnchor="middle">20°48′ E</text>
+      </g>
     </svg>
   );
 }

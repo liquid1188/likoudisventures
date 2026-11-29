@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { MonumentalHero } from '@/components/sections/MonumentalHero';
-import { VenturesOverview, SomeOfTheWork, FamilyStory, StillInTheWorks, ClosingContact } from '@/components/sections/HomeSections';
+import { VentureChapters, Together, FamilyStory, StillInTheWorks, ClosingContact } from '@/components/sections/HomeSections';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -13,8 +13,8 @@ export default function HomePage() {
   return (
     <>
       <MonumentalHero />
-      <VenturesOverview />
-      <SomeOfTheWork />
+      <VentureChapters />
+      <Together />
       <FamilyStory />
       <StillInTheWorks />
       <ClosingContact />

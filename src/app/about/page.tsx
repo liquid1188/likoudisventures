@@ -34,11 +34,11 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="lg:col-span-5 space-y-6">
-            <figure className="bg-cream p-6 sm:p-8 text-navy/80">
+            <figure className="bg-cream p-4 sm:p-6 text-navy">
               <IonianMap />
               <figcaption className="font-sans text-[14px] text-navy/65 mt-4 text-center">Kefalonia and Ithaka, in the Ionian Sea</figcaption>
             </figure>
-            <figure className="bg-cream p-6 sm:p-8 text-navy/80">
+            <figure className="bg-cream p-4 sm:p-6 text-navy">
               <FingerLakesSketch />
               <figcaption className="font-sans text-[14px] text-navy/65 mt-4 text-center">The Finger Lakes, upstate New York</figcaption>
             </figure>

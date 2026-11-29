@@ -172,6 +172,13 @@
 
   .fade-up { animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
+  /* The Easel's wall on the homepage: four paintings hung at one height, each at its own proportions. */
+  .art-piece { height: clamp(230px, 62vw, 300px); max-width: none; }
+  @media (min-width: 640px) { .art-piece { height: clamp(300px, 40vw, 380px); } }
+  @media (min-width: 1024px) { .art-piece { height: clamp(260px, 24.5vw, 350px); } }
+  .art-wall { scrollbar-width: none; }
+  .art-wall::-webkit-scrollbar { display: none; }
+
   /* Reveal on scroll. Only hides content when JavaScript has run (html.js),
      so nothing stays invisible if scripts fail. */
   .js .scroll-reveal {

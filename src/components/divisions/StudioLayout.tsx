@@ -158,7 +158,7 @@ export function StudioLayout({ division }: { division: Division }) {
           <div className="lg:col-span-7 grid grid-cols-2 gap-4">
             {rooms.map((r) => (
               <figure key={r.id}>
-                <div className="media-frame aspect-[4/5]">
+                <div className="media-frame aspect-[3/2]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={r.image} alt={r.imageAlt} loading="lazy" className="w-full h-full object-cover" />
                 </div>
