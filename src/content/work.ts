@@ -15,24 +15,16 @@ export interface Project {
   caseUrl: string;
 }
 
-/** Completed Lickity Split websites (screenshots from the Lickity Split portfolio). */
+/**
+ * Completed Lickity Split websites (screenshots from the Lickity Split portfolio).
+ * Counts and other figures stay in the case studies on lickitysplitweb.com.
+ */
 export const projects: Project[] = [
-  {
-    slug: 'dcsocial',
-    name: 'DC Social Collective',
-    kind: 'Events and community',
-    description:
-      'A new website for a Washington events group, with event pages, ticketing links, videos, and photo albums from past nights.',
-    image: '/work/dcsocial.webp',
-    url: 'https://dcsocialcollective.com/',
-    caseUrl: 'https://lickitysplitweb.com/work#dcsocial',
-  },
   {
     slug: 'larocca',
     name: 'Frank La Rocca',
-    kind: 'Composer',
-    description:
-      'A website for a composer of sacred music, with a catalog of 59 compositions, scores, recordings, and press information.',
+    kind: 'Music & the arts',
+    description: 'A website for the American composer of sacred music, bringing together his compositions, recordings, scores, and professional information.',
     image: '/work/larocca.webp',
     url: 'https://www.franklarocca.com/',
     caseUrl: 'https://lickitysplitweb.com/work#larocca',
@@ -40,18 +32,26 @@ export const projects: Project[] = [
   {
     slug: 'icjf',
     name: 'International Catholic Jurists Forum',
-    kind: 'Nonprofit and research',
-    description:
-      'A redesign that brought over 99 pages and 535 news posts into a searchable site for the forum’s publications, conferences, and projects.',
+    kind: 'Research & institutional publishing',
+    description: 'A searchable digital platform consolidating an extensive archive of articles, publications, conference materials, and organizational resources.',
     image: '/work/icjf.webp',
     url: 'https://icjurist.org/',
     caseUrl: 'https://lickitysplitweb.com/work#icjf',
   },
   {
+    slug: 'dcsocial',
+    name: 'DC Social Collective',
+    kind: 'Events & community',
+    description: 'A digital platform connecting an active Washington-area social community with its events, photography, video, and ticketing resources.',
+    image: '/work/dcsocial.webp',
+    url: 'https://dcsocialcollective.com/',
+    caseUrl: 'https://lickitysplitweb.com/work#dcsocial',
+  },
+  {
     slug: 'brushsoul',
     name: 'Brush & Soul Studio',
-    kind: 'Art and e-commerce',
-    description: 'A Shopify store for original paintings, fine art prints, and commissions.',
+    kind: 'Art & e-commerce',
+    description: 'An online gallery and shop for original paintings, fine art prints, and commissions.',
     image: '/work/brushsoul.webp',
     url: 'https://brushandsoulstudio.com/',
     caseUrl: 'https://lickitysplitweb.com/work#brushsoul',
@@ -59,8 +59,8 @@ export const projects: Project[] = [
   {
     slug: 'roxane',
     name: 'Roxane B. Salonen',
-    kind: 'Author',
-    description: 'An author website that brings together her books, columns, and more than 2,300 earlier blog posts.',
+    kind: 'Authors & publishing',
+    description: 'An author website bringing together published books, columns, and an extensive archive of earlier writing.',
     image: '/work/roxane.webp',
     url: 'https://roxanesalonen.com/',
     caseUrl: 'https://lickitysplitweb.com/work#roxane',
@@ -68,8 +68,8 @@ export const projects: Project[] = [
   {
     slug: 'adan',
     name: 'Adán Fernández',
-    kind: 'Musician',
-    description: 'A bilingual website for an organist and conductor, with recordings and a concert calendar.',
+    kind: 'Music & performance',
+    description: 'A bilingual website for an organist and conductor, featuring recordings, professional information, and upcoming performances.',
     image: '/work/adan.webp',
     url: 'https://adanfernandezmusic.com/',
     caseUrl: 'https://lickitysplitweb.com/work#adan',
@@ -130,25 +130,39 @@ export const artworks: Artwork[] = [
 ];
 
 /**
- * Elena Likoudis's design practice. Facts are taken from her own site, elenalikoudisdesign.com
- * (read November 28, 2026): roles, clients, and timelines as she states them there.
+ * Elena Likoudis's design practice. Roles, clients, and projects are the ones she states on her own
+ * site, elenalikoudisdesign.com (read November 28, 2026). Nothing is listed here that her site does not show.
  */
 export const elenaDesign = {
   url: 'https://www.elenalikoudisdesign.com/',
   workUrl: 'https://www.elenalikoudisdesign.com/#work',
-  title: 'Lead Product and Design Systems Designer',
+  title: 'Lead Product & Design Systems Designer',
   /** Her own headline, quoted. */
   line: 'I design products, and the systems that let them scale.',
-  range: 'E-commerce, product UX, navigation and information architecture, enterprise design systems, and visual design and illustration, for both business and consumer products.',
+  intro: [
+    'Elena works at the intersection of product strategy, user experience, design systems, and visual communication.',
+    'Her professional experience spans consumer and business-facing digital products, e-commerce, enterprise platforms, and the design systems that support them. She has led design initiatives involving multiple teams and business stakeholders, working with designers, engineers, and product leaders from research and problem definition through implementation.',
+    'Her background as a visual artist also informs her work in creative direction, illustration, brand identity, and the development of distinctive visual languages.',
+  ],
+  expertise: [
+    { name: 'Product strategy & design leadership', text: 'Product discovery, design strategy, stakeholder alignment, collaborative workshops, design direction, and the development of coherent long-term approaches to digital products.' },
+    { name: 'User experience & interaction design', text: 'User research, information architecture, interaction design, prototyping, usability evaluation, and the improvement of complex customer experiences.' },
+    { name: 'Enterprise design systems', text: 'Multi-brand design systems, component libraries, design tokens, documentation, system governance, and collaboration between design and engineering teams.' },
+    { name: 'Accessibility & inclusive design', text: 'Accessible interface design, color systems, interaction standards, and the incorporation of accessibility considerations throughout the design process.' },
+    { name: 'E-commerce & product discovery', text: 'Digital shopping experiences, product search, navigation, filtering, comparison, and the presentation of complex product information.' },
+    { name: 'Data visualization', text: 'Accessible visual systems for communicating complex information through charts, dashboards, and interactive digital experiences.' },
+    { name: 'Brand identity & illustration', text: 'Creative direction, visual identities, illustration systems, editorial artwork, and visual communication across digital and printed formats.' },
+  ],
 };
 
 export interface CaseStudy {
   slug: string;
-  name: string;
+  /** The organization the work was done for. */
   client: string;
+  name: string;
+  tags: string[];
+  body: string[];
   role: string;
-  time?: string;
-  description: string;
   image: string;
   width: number;
   height: number;
@@ -158,35 +172,12 @@ export interface CaseStudy {
 
 export const elenaCases: CaseStudy[] = [
   {
-    slug: 'freedom-reins',
-    name: 'Freedom Reins',
-    client: 'A nonprofit horse camp',
-    role: 'Creative direction, illustration, brand identity, website and print design',
-    time: '4 months',
-    description: 'Illustrations for a book on healing through horses, with the brand identity, website, and printed materials to go with it.',
-    image: '/work/elena/freedom-reins.webp',
-    width: 1000,
-    height: 741,
-    fit: 'cover',
-  },
-  {
-    slug: 'illustration-system',
-    name: 'An illustration system',
-    client: 'Thermo Fisher Scientific',
-    role: 'Lead UX and design systems designer',
-    description: 'It began as the redesign of one help page and became the illustration standard across FisherSci.com, ThermoFisher.com, and other applications.',
-    image: '/work/elena/illustration-system.webp',
-    width: 1498,
-    height: 866,
-    fit: 'contain',
-  },
-  {
     slug: 'header-footer',
-    name: 'A new header and footer',
-    client: 'FisherSci.com',
-    role: 'Lead UX designer',
-    time: '6 months',
-    description: 'Navigation rebuilt around search, with a responsive footer. Visits with a click in the header rose from 38.9% to 47.6%.',
+    client: 'Fisher Scientific',
+    name: 'Global Navigation & Footer',
+    tags: ['Information architecture', 'E-commerce', 'UX research'],
+    body: ['A research-led redesign of the global navigation experience, informed by customer behavior, analytics, and stakeholder workshops.'],
+    role: 'Lead UX Designer',
     image: '/work/elena/header-footer.webp',
     width: 1684,
     height: 1076,
@@ -194,11 +185,14 @@ export const elenaCases: CaseStudy[] = [
   },
   {
     slug: 'search-vision',
-    name: 'Search and category browsing',
-    client: 'FisherSci.com',
-    role: 'Product design lead',
-    time: 'About 2 months',
-    description: 'A picture of where search results and category browsing should go next, from desktop to mobile.',
+    client: 'Fisher Scientific',
+    name: 'Search Experience Vision',
+    tags: ['Product strategy', 'Product discovery', 'Interaction design'],
+    body: [
+      'A future-state design initiative exploring how customers discover, evaluate, compare, and purchase complex scientific products.',
+      'The work established a strategic direction for subsequent improvements to the search experience.',
+    ],
+    role: 'Product Design Lead',
     image: '/work/elena/search-vision.webp',
     width: 1425,
     height: 1010,
@@ -206,14 +200,44 @@ export const elenaCases: CaseStudy[] = [
   },
   {
     slug: 'data-visualization',
-    name: 'A data visualization standard',
     client: 'Thermo Fisher Scientific',
-    role: 'Komodo design system lead',
-    time: 'About 6 months',
-    description: 'One accessible standard for charts across the company\u2019s brands and applications, with color scales, chart guidance, and documentation.',
+    name: 'Data Visualization System',
+    tags: ['Accessibility', 'Information design', 'Design systems'],
+    body: [
+      'Development of shared visual and interaction standards for presenting complex information across scientific, commercial, and enterprise applications.',
+      'The work included accessible color palettes, chart conventions, interactive examples, and reusable documentation for design and development teams.',
+    ],
+    role: 'Komodo Design System Lead',
     image: '/work/elena/data-visualization.webp',
     width: 2000,
     height: 1528,
     fit: 'contain',
+  },
+  {
+    slug: 'illustration-system',
+    client: 'Thermo Fisher Scientific',
+    name: 'Web Illustration System',
+    tags: ['Illustration', 'Visual communication', 'Design systems'],
+    body: ['Development of a shared illustration library and associated visual standards, extending an individual interface design initiative into a resource used across multiple digital products and platforms.'],
+    role: 'Lead UX & Design Systems Designer',
+    image: '/work/elena/illustration-system.webp',
+    width: 1498,
+    height: 866,
+    fit: 'contain',
+  },
+  {
+    slug: 'freedom-reins',
+    client: 'Freedom Reins',
+    name: 'Brand Identity, Illustration & Digital Experience',
+    tags: ['Creative direction', 'Brand design', 'Illustration'],
+    body: [
+      'A multidisciplinary creative project for a nonprofit horse camp, bringing together an illustrated book, visual identity, website design, and printed promotional materials.',
+      'The project established a distinctive visual language across the organization’s different forms of communication.',
+    ],
+    role: 'Creative Direction, Illustration, Brand Identity & Digital Design',
+    image: '/work/elena/freedom-reins.webp',
+    width: 1000,
+    height: 741,
+    fit: 'cover',
   },
 ];

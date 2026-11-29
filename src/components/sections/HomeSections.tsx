@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { divisions, getDivision } from '@/content/divisions';
 import { listings, aggregateRating, showAggregate, formatChecked } from '@/content/listings';
-import { projects, artworks } from '@/content/work';
+import { projects, artworks, elenaCases, elenaDesign } from '@/content/work';
 import { about } from '@/content/about';
 import { IonianMap } from '@/components/brand/IonianMap';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -128,37 +128,68 @@ function Stay() {
 }
 
 function Design() {
-  const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
-  const lead = pick('larocca');
-  const rest = [pick('dcsocial'), pick('icjf')];
+  const site = (slug: string) => projects.find((p) => p.slug === slug)!;
+  const work = (slug: string) => elenaCases.find((c) => c.slug === slug)!;
+  const sites = ['larocca', 'icjf', 'dcsocial'].map(site);
+  const cases = [
+    { c: work('data-visualization'), name: 'Data visualization for the Komodo Design System', by: 'Elena Likoudis, Komodo Design System Lead, Thermo Fisher Scientific' },
+    { c: work('header-footer'), name: 'Global navigation and footer', by: 'Elena Likoudis, Lead UX Designer, Fisher Scientific' },
+    { c: work('freedom-reins'), name: 'Freedom Reins', by: 'Elena Likoudis, creative direction, illustration, and brand identity' },
+  ];
+  const practices = [
+    { name: 'Lickity Split Web Design', text: 'Custom websites, digital platforms, development, and editorial services.', action: 'Explore Lickity Split', href: 'https://lickitysplitweb.com/' },
+    { name: 'Elena Likoudis Design', text: 'Product strategy, user experience, design systems, visual identity, and illustration.', action: 'Explore Elena\u2019s portfolio', href: elenaDesign.url },
+  ];
   return (
     <section id="design" className="ground-cream section scroll-mt-20">
-      <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-5 lg:order-2">
-          <ChapterHead slug="the-studio" title="Websites and creative work">
-            <p>The Studio is home to Lickity Split Web Design, Andrew&rsquo;s web practice, and to Elena&rsquo;s work in user experience and visual design. It also takes on writing, photography, graphic design, and selected interior projects.</p>
-            <p>Recent clients include the composer Frank La Rocca, DC Social Collective, and the International Catholic Jurists Forum.</p>
-          </ChapterHead>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8">
-            <Link href="/divisions/the-studio" className="btn-primary">Visit the Studio</Link>
-            <a href="https://lickitysplitweb.com" {...external} className="text-link">lickitysplitweb.com <span aria-hidden>↗</span></a>
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-6">
+            <ChapterHead slug="the-studio" title="Design in all its dimensions.">
+              <p>The Studio brings together our work in web development, product design, visual communication, writing, and the arrangement of physical spaces.</p>
+              <p>Andrew&rsquo;s Lickity Split Web Design creates custom websites and digital platforms for businesses, artists, authors, and institutions. Elena&rsquo;s professional design work spans digital products, enterprise design systems, e-commerce, visual identity, and illustration.</p>
+              <p>Our different disciplines complement one another, bringing a broad perspective to creative and technical projects.</p>
+            </ChapterHead>
           </div>
-        </div>
-        <ScrollReveal className="lg:col-span-7 lg:order-1">
-          <a href={lead.url} {...external} className="block" aria-label={`The ${lead.name} website`}>
-            <BrowserFrame src={lead.image} alt={`The ${lead.name} website`} sizes="(min-width: 1024px) 56vw, 100vw" />
-          </a>
-          <ul className="grid grid-cols-2 gap-4 sm:gap-5 mt-4 sm:mt-5">
-            {rest.map((p) => (
-              <li key={p.slug}>
-                <a href={p.url} {...external} className="block" aria-label={`The ${p.name} website`}>
-                  <BrowserFrame src={p.image} alt={`The ${p.name} website`} sizes="(min-width: 1024px) 28vw, 50vw" />
-                </a>
+          <ul className="lg:col-span-5 lg:col-start-8 border-t border-navy/20 lg:mt-12">
+            {practices.map((p) => (
+              <li key={p.name} className="border-b border-navy/15 py-6">
+                <h3 className="font-display text-[26px] leading-tight text-navy">{p.name}</h3>
+                <p className="font-sans text-[16px] text-navy/75 leading-relaxed mt-2">{p.text}</p>
+                <a href={p.href} {...external} className="text-link mt-3">{p.action} <span aria-hidden>↗</span></a>
               </li>
             ))}
           </ul>
-          <p className="font-sans text-[14px] text-navy/60 mt-3">{[lead, ...rest].map((p) => p.name).join(', ')}. Built by Lickity Split.</p>
-        </ScrollReveal>
+        </div>
+
+        <h3 className="font-display text-[28px] lg:text-[32px] leading-tight text-navy mt-14 lg:mt-20 mb-7">Selected work &amp; professional experience</h3>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+          {sites.map((p) => (
+            <li key={p.slug}>
+              <ScrollReveal>
+                <a href={p.url} {...external} className="group block">
+                  <BrowserFrame src={p.image} alt={`The ${p.name} website`} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" />
+                  <h4 className="font-display text-xl text-navy leading-snug mt-4 group-hover:text-olive-deep transition-colors">{p.name}</h4>
+                  <p className="font-sans text-[14px] text-navy/65 mt-1">Lickity Split Web Design</p>
+                </a>
+              </ScrollReveal>
+            </li>
+          ))}
+          {cases.map(({ c, name, by }) => (
+            <li key={c.slug}>
+              <ScrollReveal>
+                <a href={elenaDesign.workUrl} {...external} className="group block">
+                  <div className="relative aspect-[3/2] rounded-md overflow-hidden border border-navy/15 bg-white">
+                    <Image src={c.image} alt={name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className={c.fit === 'cover' ? 'object-cover' : 'object-contain'} />
+                  </div>
+                  <h4 className="font-display text-xl text-navy leading-snug mt-4 group-hover:text-olive-deep transition-colors">{name}</h4>
+                  <p className="font-sans text-[14px] text-navy/65 mt-1">{by}</p>
+                </a>
+              </ScrollReveal>
+            </li>
+          ))}
+        </ul>
+        <Link href="/divisions/the-studio" className="btn-primary mt-12">Explore the Studio</Link>
       </div>
     </section>
   );

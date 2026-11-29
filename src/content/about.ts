@@ -63,8 +63,8 @@ export const about = {
       {
         id: 'elena',
         name: 'Elena Likoudis',
-        role: 'Art and UX Design',
-        bio: 'Elena is a designer and artist whose professional work includes user experience, digital products, and visual design. She also creates original paintings, portraits, and commissioned artwork through her independent artistic practice. Her work is featured through the Studio and the Easel.',
+        role: 'Product Design, Design Systems & Fine Art',
+        bio: 'Elena is a lead product and design systems designer whose professional experience encompasses digital products, enterprise design systems, e-commerce, information architecture, and visual communication. Her work brings together product strategy, research, accessibility, and design leadership, with experience developing digital experiences and shared design standards for organizations including Thermo Fisher Scientific and Fisher Scientific. She also creates original paintings, portraits, and commissioned artwork through her independent artistic practice.',
         portrait: '/elena-likoudis.webp',
         portraitPosition: '50% 30%',
         links: [

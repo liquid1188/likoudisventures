@@ -62,13 +62,13 @@ export const divisions: Division[] = [
     greekTransliteration: 'Stoúntio',
     status: 'established',
     inquiry: 'open',
-    label: 'Design, writing, and creative work',
+    label: 'Design, technology & creative services',
     cardDescription:
-      'Websites, user-experience design, writing, photography, graphic design, and interior styling.',
-    cardAction: 'Visit the Studio',
-    seoTitle: 'The Studio | Web Design, Writing, and Creative Work',
+      'Websites, digital products, design systems, visual identities, publications, and creative work across digital and physical spaces.',
+    cardAction: 'Explore the Studio',
+    seoTitle: 'The Studio | Design, Technology & Creative Services',
     seoDescription:
-      'Web design, user-experience design, writing, photography, graphic design, and selected interior projects, including Lickity Split Web Design.',
+      'Websites, digital products, design systems, visual identities, publications, and interiors, through Lickity Split Web Design and Elena Likoudis Design.',
   },
   {
     slug: 'the-easel',
