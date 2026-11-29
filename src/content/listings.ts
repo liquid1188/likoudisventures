@@ -33,9 +33,8 @@ export const listings: Listing[] = [
   {
     id: '45953387',
     href: 'https://www.airbnb.com/rooms/45953387',
-    image:
-      'https://a0.muscache.com/im/pictures/airflow/Hosting-45953387/original/51871439-b848-4782-95af-cee4114a9119.jpg?im_w=1200',
-    imageAlt: 'King bedroom in the Relaxing Master Suite listing',
+    image: 'https://a0.muscache.com/im/pictures/69aadecd-98c5-4807-a28e-2e77e010ac53.jpg?im_w=1200',
+    imageAlt: 'King bedroom with a brick wall and a painting over the bed, in the Relaxing Master Suite listing',
     title: 'Relaxing Master Suite in Colorful Home',
     room: 'Private room in a townhouse',
     bed: 'King bed',
@@ -77,8 +76,8 @@ export const listings: Listing[] = [
   {
     id: '16000758',
     href: 'https://www.airbnb.com/rooms/16000758',
-    image: 'https://a0.muscache.com/im/pictures/f37e01f6-c234-4a69-a2f8-8257ac78a7a7.jpg?im_w=1200',
-    imageAlt: 'Queen bedroom in the Comfortable Oasis listing',
+    image: 'https://a0.muscache.com/im/pictures/41b4006e-1566-4534-b2c0-39d332f4e692.jpg?im_w=1200',
+    imageAlt: 'Queen bedroom with two windows, in the Comfortable Oasis listing',
     title: 'Comfortable Oasis close to Hopkins & Downtown',
     room: 'Private room in a home',
     bed: 'Queen bed',
@@ -131,3 +130,22 @@ export function formatChecked(): string {
   const d = new Date(ratingsChecked + 'T12:00:00');
   return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
+
+/**
+ * The two living rooms guests share. Caroline's leads wherever both appear.
+ * Listing cards show bedrooms, so neither living room is repeated on a card.
+ */
+export const livingRooms = {
+  caroline: {
+    image: 'https://a0.muscache.com/im/pictures/airflow/Hosting-45953387/original/51871439-b848-4782-95af-cee4114a9119.jpg?im_w=1200',
+    alt: 'Caroline\u2019s living room, with a blue velvet sofa, a patterned rug, and paintings along the walls',
+    href: 'https://www.airbnb.com/rooms/45953387',
+    caption: 'Caroline\u2019s living room',
+  },
+  andrew: {
+    image: 'https://a0.muscache.com/im/pictures/f37e01f6-c234-4a69-a2f8-8257ac78a7a7.jpg?im_w=1200',
+    alt: 'Andrew\u2019s living room, with a red sofa under framed paintings',
+    href: 'https://www.airbnb.com/rooms/16000758',
+    caption: 'Andrew\u2019s living room',
+  },
+};

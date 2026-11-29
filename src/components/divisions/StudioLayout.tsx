@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Division } from '@/content/divisions';
 import { projects, elenaDesign, elenaCases } from '@/content/work';
-import { listings } from '@/content/listings';
+import { listings, livingRooms } from '@/content/listings';
 import { PageHero, SectionHeading } from '@/components/sections/PageHero';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
@@ -135,7 +135,10 @@ function SubHead({ children }: { children: ReactNode }) {
 }
 
 export function StudioLayout({ division }: { division: Division }) {
-  const rooms = [listings[0], listings[2]];
+  const rooms = [
+    { id: 'living', image: livingRooms.caroline.image, imageAlt: livingRooms.caroline.alt, caption: 'Caroline\u2019s living room at Ithaca House' },
+    { id: listings[2].id, image: listings[2].image, imageAlt: listings[2].imageAlt, caption: `${listings[2].title}, an Ithaca House listing hosted by ${listings[2].host}` },
+  ];
   return (
     <>
       <PageHero
@@ -352,7 +355,7 @@ export function StudioLayout({ division }: { division: Division }) {
                   <img src={r.image} alt={r.imageAlt} loading="lazy" className="w-full h-full object-cover" />
                 </div>
                 <figcaption className="font-sans text-[14px] text-navy/65 mt-2">
-                  {r.title}, an Ithaca House listing hosted by {r.host}
+                  {r.caption}
                 </figcaption>
               </figure>
             ))}

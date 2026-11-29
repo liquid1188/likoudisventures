@@ -82,6 +82,9 @@ export interface Artwork {
   /** Only what the artist's own listing states. */
   medium?: string;
   image: string;
+  /** The picture's own size, so it can hang at its true proportions. */
+  width: number;
+  height: number;
   url: string;
 }
 
@@ -91,6 +94,8 @@ export const artworks: Artwork[] = [
     artist: 'Caroline',
     medium: 'Fine art print',
     image: '/art/caroline-city-of-moonlight.webp',
+    width: 446,
+    height: 950,
     url: 'https://brushandsoulstudio.com/products/city-of-moonlight-dreamlike-blue-gold-fine-art-print',
   },
   {
@@ -98,6 +103,8 @@ export const artworks: Artwork[] = [
     artist: 'Caroline',
     medium: 'Fine art print',
     image: '/art/caroline-where-the-light-lives.webp',
+    width: 840,
+    height: 1667,
     url: 'https://brushandsoulstudio.com/products/where-the-light-lives-whimsical-city-fine-art-print',
   },
   {
@@ -105,6 +112,8 @@ export const artworks: Artwork[] = [
     artist: 'Caroline',
     medium: 'Ink and resin, four circular paintings',
     image: '/art/caroline-persian-hospitality-constellation.webp',
+    width: 510,
+    height: 525,
     url: 'https://brushandsoulstudio.com/products/persian-hospitality-constellation',
   },
   {
@@ -112,6 +121,8 @@ export const artworks: Artwork[] = [
     artist: 'Elena',
     medium: 'Acrylic and gold leaf on canvas',
     image: '/art/elena-golden-reverie.webp',
+    width: 1052,
+    height: 1600,
     url: 'https://elenalikoudisart.com/shop-art/p/style-02-j3xte-3l3j4-rl57t',
   },
   {
@@ -119,12 +130,16 @@ export const artworks: Artwork[] = [
     artist: 'Elena',
     medium: 'Acrylic on canvas',
     image: '/art/elena-double-vision.webp',
+    width: 1207,
+    height: 1600,
     url: 'https://elenalikoudisart.com/shop-art/p/style-02-j3xte-3l3j4',
   },
   {
     title: 'Blue',
     artist: 'Elena',
     image: '/art/elena-blue.webp',
+    width: 961,
+    height: 1286,
     url: 'https://elenalikoudisart.com/shop-art/p/n06o3ayvyyhp5vk9r7g9ylezsfx8nw',
   },
 ];

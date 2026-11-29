@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { divisions, getDivision } from '@/content/divisions';
-import { listings, aggregateRating, showAggregate, formatChecked } from '@/content/listings';
+import { listings, livingRooms, aggregateRating, showAggregate, formatChecked } from '@/content/listings';
 import { projects, artworks, elenaCases, elenaDesign } from '@/content/work';
 import { about } from '@/content/about';
 import { IonianMap } from '@/components/brand/IonianMap';
@@ -49,8 +49,9 @@ function BrowserFrame({ src, alt, sizes, priority = false }: { src: string; alt:
   );
 }
 
-function RoomPhoto({ index }: { index: number }) {
-  const l = listings[index];
+function RoomPhoto({ index, living }: { index?: number; living?: keyof typeof livingRooms }) {
+  const room = living ? livingRooms[living] : null;
+  const l = room ? { href: room.href, image: room.image, imageAlt: room.alt, title: room.caption } : listings[index ?? 0];
   return (
     <a href={l.href} {...external} className="group block" aria-label={`${l.title}, on Airbnb`}>
       <div className="media-frame aspect-[3/2]">
@@ -116,10 +117,10 @@ function Stay() {
           </div>
         </div>
         <ScrollReveal className="lg:col-span-7">
-          <RoomPhoto index={0} />
+          <RoomPhoto living="caroline" />
           <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-3 sm:mt-4">
             <RoomPhoto index={2} />
-            <RoomPhoto index={3} />
+            <RoomPhoto living="andrew" />
           </div>
         </ScrollReveal>
       </div>
@@ -195,14 +196,6 @@ function Design() {
   );
 }
 
-/** Intrinsic sizes of the paintings, so each hangs at its own proportions. */
-const artSize: Record<string, [number, number]> = {
-  '/art/caroline-where-the-light-lives.webp': [872, 1724],
-  '/art/caroline-city-of-moonlight.webp': [446, 950],
-  '/art/elena-golden-reverie.webp': [1052, 1600],
-  '/art/elena-double-vision.webp': [1207, 1600],
-};
-
 function Art() {
   const order = ['Where the Light Lives', 'Golden Reverie', 'City of Moonlight', 'Double Vision'];
   const wall = order.map((t) => artworks.find((a) => a.title === t)!);
@@ -223,7 +216,7 @@ function Art() {
         {/* a wall of four, hung at one height; on a phone the wall slides sideways */}
         <ul className="art-wall flex items-end gap-6 sm:gap-8 overflow-x-auto lg:overflow-visible lg:justify-between -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 pb-4 snap-x">
           {wall.map((a) => {
-            const [w, h] = artSize[a.image];
+            const [w, h] = [a.width, a.height];
             return (
               <li key={a.title} className="shrink-0 snap-start">
                 <a href={a.url} {...external} className="group block">

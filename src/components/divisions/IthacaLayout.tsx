@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Division } from '@/content/divisions';
-import { listings, aggregateRating, formatChecked, showAggregate } from '@/content/listings';
+import { listings, aggregateRating, formatChecked, showAggregate, livingRooms } from '@/content/listings';
 import { PageHero, SectionHeading } from '@/components/sections/PageHero';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { IonianMap } from '@/components/brand/IonianMap';
@@ -21,7 +21,7 @@ export function IthacaLayout({ division }: { division: Division }) {
         kicker={division.name}
         greek={division.greek}
         title="Make yourself at home in Baltimore."
-        image={{ src: listings[3].image, alt: listings[3].imageAlt, width: 1200, height: 800 }}
+        image={{ src: livingRooms.caroline.image, alt: livingRooms.caroline.alt, width: 1200, height: 800 }}
         actions={
           <>
             <Link href="#stays" className="btn-olive-on-dark">Explore the Stays</Link>

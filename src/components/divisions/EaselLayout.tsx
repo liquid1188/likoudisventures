@@ -31,12 +31,10 @@ const artists = [
 
 function Work({ a }: { a: Artwork }) {
   return (
-    <figure>
+    <figure className="shrink-0">
       <a href={a.url} target="_blank" rel="noopener noreferrer" className="group block">
-        <div className="media-frame aspect-[4/5] bg-linen">
-          <Image src={a.image} alt={`${a.title}, by ${a.artist} Likoudis`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-contain p-5" />
-        </div>
-        <figcaption className="mt-3">
+        <Image src={a.image} alt={`${a.title}, by ${a.artist} Likoudis`} width={a.width} height={a.height} sizes="(min-width: 1024px) 34vw, 80vw" className="easel-piece block w-auto shadow-[0_24px_34px_-24px_rgba(14,27,44,0.55)]" />
+        <figcaption className="mt-3 w-0 min-w-full">
           <span className="block font-display text-lg text-navy group-hover:text-olive-deep transition-colors">{a.title}</span>
           {a.medium && <span className="block font-sans text-[14px] text-navy/65">{a.medium}</span>}
         </figcaption>
@@ -75,7 +73,7 @@ export function EaselLayout({ division }: { division: Division }) {
                 <a href={artist.url} target="_blank" rel="noopener noreferrer" className="btn-primary whitespace-nowrap shrink-0">{artist.action}</a>
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-10 lg:gap-x-12">
               {artworks
                 .filter((a) => a.artist === artist.key)
                 .map((a, i) => (
